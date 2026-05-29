@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitalité • Nutrição Ultra Premium & Alta Performance</title>
+    
+    <!-- Tipografia Clássica e Contemporânea -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@100;200;300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Atributos de Identidade Visual --- */
+        :root {
+            --color-bg: #F7F4EE;
+            --color-bg-card: #FFFFFF;
+            --color-text-dark: #161D18;
+            --color-text-muted: #4A534C;
+            --color-brand: #1F3024;
+            --color-gold: #C5A47E;
+            --color-gold-muted: rgba(197, 164, 126, 0.2);
+            --color-border: #E6E0D4;
+            
+             --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --bezier-cinematic: cubic-bezier(0.25, 1, 0.22, 1);
+        }
+
+        /* --- Reset de Layout --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            cursor: none; /* Desativa cursor padrão para ativar o de luxo */
+        }
+
+        /* --- Elementos de Micro-Experiência Interativa --- */
+        
+        /* Barra de Progresso Superior */
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-brand));
+            z-index: 1000;
+        }
+
+        /* Cursor Customizado com Rastro */
+        .luxury-cursor {
+            width: 6px; height: 6px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+        }
+        .luxury-cursor-follower {
+            width: 34px; height: 34px;
+            border: 1px solid var(--color-gold);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: width 0.4s var(--bezier-cinematic), height 0.4s var(--bezier-cinematic), background-color 0.4s ease;
+            will-change: transform;
+        }
+
+        /* Modificadores do Cursor ao passar por links/botões */
+        body.hovering .luxury-cursor {
+            width: 0px; height: 0px;
+        }
+        body.hovering .luxury-cursor-follower {
+            width: 50px; height: 50px;
+            background-color: rgba(31, 48, 36, 0.05);
+            border-color: var(--color-brand);
+        }
+
+        /* Atmosfera de Fundo (Orbes de Luz Fluidos) */
+        .ambient-glow-orb {
+            position: fixed;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(197, 164, 126, 0.07) 0%, rgba(247, 244, 238, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+        .orb-1 { top: -200px; right: -100px; animation: floatOrb1 25s infinite alternate ease-in-out; }
+        .orb-2 { bottom: -200px; left: -200px; animation: floatOrb2 30s infinite alternate ease-in-out; }
+
+        /* Seção de Reputação e Trust (Novo) */
+        .trust-bar {
+            padding: 40px 0;
+            background-color: var(--color-bg-card);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            opacity: 0.7;
+            filter: grayscale(1);
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+        .trust-bar:hover {
+            opacity: 1;
+            filter: grayscale(0);
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            font-weight: 400;
+        }
+        .trust-icon {
+            width: 20px; height: 20px;
+            border: 1px solid var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--color-gold);
+        }
+
+        @keyframes floatOrb1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-120px, 80px) scale(1.15); }
+        }
+        @keyframes floatOrb2 {
+            0% { transform: translate(0, 0) scale(1.1); }
+            100% { transform: translate(100px, -100px) scale(0.9); }
+        }
+
+        /* --- Engenharia de Animações de Scroll (Cinematic Reveal) --- */
+        .cinematic-reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            filter: blur(10px);
+            transition: opacity 1.4s var(--bezier-cinematic), transform 1.4s var(--bezier-cinematic), filter 1.2s var(--bezier-cinematic);
+            will-change: transform, opacity, filter;
+        }
+
+        .cinematic-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Efeito Cortina para Títulos Imponentes */
+        .text-clip-wrapper {
+            overflow: hidden;
+            display: block;
+        }
+.text-clip-line {
+    transform: translateY(100%);
+    transition: transform 1.4s var(--bezier-cinematic);
+    display: inline-block;
+    will-change: transform;
+}
+        .revealed .text-clip-line {
+            transform: translateY(0);
+        }
+
+        .delay-xs { transition-delay: 0.15s; }
+        .delay-sm { transition-delay: 0.3s; }
+        .delay-md { transition-delay: 0.45s; }
+
+        /* --- Layout Global --- */
+        .container-fluid {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 8%;
+        }
+
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 500;
+            transition: padding 0.6s var(--bezier-cinematic), background-color 0.6s var(--bezier-cinematic), border-bottom 0.6s var(--bezier-cinematic);
+        }
+        header.sticky-active {
+            padding: 22px 8%;
+            background-color: rgba(247, 244, 230, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .brand-monogram {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: var(--color-text-dark);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- Tipografia de Luxo --- */
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 5.5rem;
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--color-brand);
+        }
+        h1 em {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--color-gold);
+        }
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 3.8rem;
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--color-brand);
+        }
+        h3 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--color-brand);
+        }
+        p {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            font-weight: 300;
+        }
+        .label-track {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: var(--color-gold);
+            display: block;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* --- Links & Botões de Alta Costura --- */
+        .btn-luxury-interactive {
+            display: inline-block;
+            padding: 22px 50px;
+            background-color: var(--color-brand);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            border: 1px solid var(--color-brand);
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s var(--bezier-cinematic);
+        }
+        .btn-luxury-interactive::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background-color: var(--color-bg-card);
+            transition: left 0.5s var(--bezier-cinematic);
+            z-index: 1;
+        }
+        .btn-luxury-interactive:hover {
+            color: var(--color-brand);
+        }
+        .btn-luxury-interactive:hover::before {
+            left: 0;
+        }
+        .btn-luxury-interactive span {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Seções do Layout --- */
+        .hero-canvas {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 120px;
+        }
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+        .hero-art-installation {
+            height: 600px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--color-border);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s var(--bezier-cinematic);
+        }
+        .hero-art-installation::before {
+            content: '';
+            position: absolute;
+            width: calc(100% - 40px); height: calc(100% - 40px);
+            border: 1px solid var(--color-gold-muted);
+            pointer-events: none;
+        }
+        .hero-art-monogram {
+            font-family: var(--font-serif);
+            font-size: 14rem;
+            font-weight: 100;
+            color: rgba(31, 48, 36, 0.02);
+            user-select: none;
+        }
+
+        /* Manifesto */
+        .manifesto-canvas {
+            padding: 180px 0;
+            background-color: var(--color-bg-card);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .manifesto-split {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+        }
+        .manifesto-split h2 {
+            position: sticky;
+            top: 140px;
+            height: max-content;
+        }
+        .manifesto-text p {
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            max-width: 680px;
+        }
+
+        /* Pilares Acadêmicos/Clínicos */
+        .pillars-canvas {
+            padding: 180px 0;
+        }
+        .pillars-asymmetric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+        .pillar-luxury-card {
+            background-color: var(--color-bg-card);
+            padding: 70px 45px;
+            border: 1px solid var(--color-border);
+            transition: transform 0.8s var(--bezier-cinematic), box-shadow 0.8s var(--bezier-cinematic), border-color 0.4s ease;
+        }
+        /* Ritmo Assimétrico Dinâmico controlado via Scroll */
+        .pillars-asymmetric-grid .pillar-luxury-card:nth-child(2) {
+            transform: translateY(40px);
+        }
+        .pillar-luxury-card:hover {
+            border-color: var(--color-gold);
+            box-shadow: 0 40px 80px rgba(31, 48, 36, 0.03);
+        }
+        .pillar-card-number {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--color-gold);
+            font-style: italic;
+            display: block;
+            margin-bottom: 50px;
+        }
+        .pillar-luxury-card h3 {
+            margin-bottom: 20px;
+        }
+
+        /* Timeline de Resultados */
+        .results-timeline-canvas {
+            padding: 180px 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        .timeline-header h2 {
+            margin-bottom: 20px;
+        }
+        .timeline-scroll-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 20px 0 60px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-gold) var(--color-bg);
+        }
+        .timeline-scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .timeline-scroll-container::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        .timeline-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 3px;
+        }
+        .timeline-track {
+            display: grid;
+            grid-auto-columns: 320px;
+            grid-auto-flow: column;
+            gap: 40px;
+            padding: 0 40px;
+        }
+        .timeline-card {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: 50px 40px;
+            position: relative;
+            transition: transform 0.6s var(--bezier-cinematic), box-shadow 0.6s var(--bezier-cinematic), border-color 0.4s ease;
+        }
+        .timeline-card:hover {
+            border-color: var(--color-gold);
+            box-shadow: 0 30px 60px rgba(31, 48, 36, 0.04);
+        }
+        .timeline-marker {
+            position: absolute;
+            top: -25px;
+            left: 40px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--color-bg-card);
+            border: 3px solid var(--color-bg);
+        }
+        .timeline-metric {
+            font-family: var(--font-serif);
+            font-size: 3.2rem;
+            font-weight: 300;
+            color: var(--color-brand);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        .timeline-metric em {
+            font-style: italic;
+            color: var(--color-gold);
+            font-size: 1.8rem;
+        }
+        .timeline-label {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 30px;
+        }
+        .timeline-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--color-gold-muted);
+        }
+        .timeline-indicator-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-brand));
+            transition: width 1s var(--bezier-cinematic);
+        }
+
+        /* CTA */
+        .cta-luxury-canvas {
+            padding: 160px 0;
+            background-color: var(--color-bg-card);
+            text-align: center;
+        }
+        .cta-frame-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid var(--color-border);
+            padding: 100px 40px;
+            position: relative;
+            background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-card) 100%);
+        }
+        .cta-frame-box h2 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+        }
+        .cta-frame-box p {
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        footer p {
+            font-size: 0.85rem;
+        }
+
+        /* --- Responsividade Inteligente --- */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3.8rem; }
+            h2 { font-size: 2.8rem; }
+            .hero-layout, .manifesto-split, .pillars-asymmetric-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .pillars-asymmetric-grid .pillar-luxury-card:nth-child(2) {
+                transform: translateY(0);
+            }
+            .hero-art-installation { height: 400px; }
+            .luxury-cursor, .luxury-cursor-follower { display: none !important; } /* Desativa cursor customizado em touchscreens */
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Micro-UX: Indicador de Leitura Elástico -->
+    <div class="scroll-progress-bar" id="progressBar"></div>
+
+    <!-- Micro-UX: Cursor Magnético de Luxo -->
+    <div class="luxury-cursor" id="customCursor"></div>
+    <div class="luxury-cursor-follower" id="customCursorFollower"></div>
+
+    <!-- Atmosfera Visual Estética (Fundo Flutuante) -->
+    <div class="ambient-glow-orb orb-1"></div>
+    <div class="ambient-glow-orb orb-2"></div>
+
+    <!-- Menu Superior Fixo Minimalista -->
+    <header id="luxuryHeader">
+        <a href="#" class="brand-monogram">VITALITÉ</a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- TRUST BAR: Reputação e Credibilidade -->
+        <div class="trust-bar">
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <span>Evidência Científica</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <span>Protocolos Individuais</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <span>Resultados Sustentáveis</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <span>Ética Profissional</span>
+            </div>
+        </div>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-canvas">
+            <div class="container-fluid">
+                <div class="hero-layout">
+                    <div class="hero-content cinematic-reveal">
+                        <span class="label-track">Alta Conduta Nutricional</span>
+                        <div class="text-clip-wrapper cinematic-reveal">
+                            <h1 class="text-clip-line">A ciência desenha a sua <em>melhor versão</em>.</h1>
+                        </div>
+                        <p style="font-size: 1.3rem; max-width: 600px; margin-top: 30px; margin-bottom: 45px;">
+                            Planos de otimização metabólica inteiramente customizados para mentes e corpos que exigem performance inabalável.
+                        </p>
+                        <a href="#agendamento" class="btn-luxury-interactive">
+                            <span>Solicitar Atendimento de Elite</span>
+                        </a>
+                    </div>
+                    <div class="hero-art-installation cinematic-reveal delay-sm" id="parallaxArt">
+                        <div class="hero-art-monogram">V</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANIFESTO SECTION -->
+        <section class="manifesto-canvas">
+            <div class="container-fluid">
+                <div class="manifesto-split">
+                    <h2 class="cinematic-reveal">A Engenharia Biológica Individual.</h2>
+                    <div class="manifesto-text">
+                        <p class="cinematic-reveal delay-xs">Rejeitamos com veemência protocolos genéricos de prateleira ou dietas restritivas simplistas. Compreendemos que cada fisiologia é um ecossistema molecular exclusivo, dinâmico e refinado.</p>
+                        <p class="cinematic-reveal delay-sm">Aliando mapeamento bioquímico avançado ao design de rotinas sofisticadas, nossa conduta molda um estilo de vida onde longevidade ativa, estética milimétrica e foco cognitivo coexistem em perfeita simetria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PILLARS SECTION -->
+        <section class="pillars-canvas">
+            <div class="container-fluid">
+                <span class="label-track cinematic-reveal">O Método</span>
+                <h2 class="cinematic-reveal delay-xs" style="max-width: 700px;">A Arquitetura dos Seus Resultados</h2>
+                
+                <div class="pillars-asymmetric-grid">
+                    <div class="pillar-luxury-card cinematic-reveal">
+                        <span class="pillar-card-number">I / DIAGNÓSTICO</span>
+                        <h3>Rastreamento Bioquímico</h3>
+                        <p>Análise cirúrgica de biomarcadores e painéis metabólicos para entender com precisão absoluta as reais demandas celulares do seu organismo.</p>
+                    </div>
+                    <div class="pillar-luxury-card cinematic-reveal delay-xs">
+                        <span class="pillar-card-number">II / DESIGN</span>
+                        <h3>Cronograma Nutricional</h3>
+                        <p>Desenvolvimento de planos alimentares refinados e de alta gastronomia, projetados sob medida para se adaptar à sua rotina executiva.</p>
+                    </div>
+                    <div class="pillar-luxury-card cinematic-reveal delay-sm">
+                        <span class="pillar-card-number">III / EVOLUÇÃO</span>
+                        <h3>Monitoramento de Performance</h3>
+                        <p>Acompanhamento de alto nível e ajustes em tempo real para garantir evolução consistente dos seus índices de vitalidade e foco.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE DE RESULTADOS -->
+        <section class="results-timeline-canvas">
+            <div class="container-fluid">
+                <div class="timeline-header cinematic-reveal">
+                    <h2>Resultados Mensuráveis ao Longo do Tempo</h2>
+                    <p class="cinematic-reveal delay-xs">Indicadores objetivos que evidenciam a transformação profunda e sustentável do método Vitalité</p>
+                </div>
+                
+                <div class="timeline-scroll-container">
+                    <div class="timeline-track">
+                        <div class="timeline-card cinematic-reveal">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-metric">-8%<em>gordura corporal</em></div>
+                            <div class="timeline-label">Redução de Gordura Visceral</div>
+                            <div class="timeline-indicator"><div class="timeline-indicator-fill" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="timeline-card cinematic-reveal delay-xs">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-metric">+15%<em>energia diária</em></div>
+                            <div class="timeline-label">Aumento de Vitalidade Matinal</div>
+                            <div class="timeline-indicator"><div class="timeline-indicator-fill" style="width: 65%;"></div></div>
+                        </div>
+                        <div class="timeline-card cinematic-reveal delay-sm">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-metric">-22%<em>inflamação sistêmica</em></div>
+                            <div class="timeline-label">Melhora Marcante de Inflamação</div>
+                            <div class="timeline-indicator"><div class="timeline-indicator-fill" style="width: 90%;"></div></div>
+                        </div>
+                        <div class="timeline-card cinematic-reveal delay-md">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-metric">+30%<em>foco cognitivo</em></div>
+                            <div class="timeline-label">Clareza Mental Sustentada</div>
+                            <div class="timeline-indicator"><div class="timeline-indicator-fill" style="width: 75%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION SECTION -->
+        <section class="cta-luxury-canvas" id="agendamento">
+            <div class="container-fluid">
+                <div class="cta-frame-box cinematic-reveal">
+                    <h2>Integre o Círculo Exclusivo</h2>
+                    <p>Os atendimentos presenciais e remotos são estritamente limitados por mês para garantir dedicação cirúrgica a cada paciente.</p>
+                    <a href="https://wa.me/seu-numero" class="btn-luxury-interactive">
+                        <span>Verificar Disponibilidade na Agenda</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer>
+        <div class="container-fluid">
+            <div class="footer-container">
+                <p>&copy; 2026 Vitalité Nutrição Premium. Baseado em Ciência, Elevado pelo Design.</p>
+                <p style="letter-spacing: 2px; color: var(--color-gold);">PRIVATE PRACTICE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGICA DE ANIMAÇÕES CINEMÁTICAS (JAVASCRIPT) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. BARRA DE PROGRESSO DE LEITURA (SCROLL PROGRESS)
+            const progressBar = document.getElementById('progressBar');
+            window.addEventListener('scroll', () => {
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalHeight > 0) {
+                    const progress = (window.scrollY / totalHeight) * 100;
+                    progressBar.style.width = `${progress}%`;
+                }
+            });
+
+            // 2. CABEÇALHO DINÂMICO (STICKY COMPACT HEADER)
+            const header = document.getElementById('luxuryHeader');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 60) {
+                    header.classList.add('sticky-active');
+                } else {
+                    header.classList.remove('sticky-active');
+                }
+            });
+
+            // 3. CURSOR DE LUXO COM ATRASO MAGNÉTICO (CUSTOM CURSOR LAGGING TRAIL)
+            const cursorDot = document.getElementById('customCursor');
+            const cursorFollower = document.getElementById('customCursorFollower');
+            
+            let mouseX = 0, mouseY = 0;
+            let followerX = 0, followerY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // O ponto central segue o mouse imediatamente
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
+            });
+
+            // Loop de animação suave para o rastro do cursor (lerp effect)
+            function animateCursor() {
+                const lerpFactor = 0.12; // Quanto menor, mais suave e charmoso é o rastro
+                followerX += (mouseX - followerX) * lerpFactor;
+                followerY += (mouseY - followerY) * lerpFactor;
+
+                cursorFollower.style.left = `${followerX}px`;
+                cursorFollower.style.top = `${followerY}px`;
+
+                requestAnimationFrame(animateCursor);
+            }
+            requestAnimationFrame(animateCursor);
+
+            // Interações de Hover no Cursor (Aumentar satisfação tátil)
+            const interactiveElements = document.querySelectorAll('a, .btn-luxury-interactive, .pillar-luxury-card');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+
+            // 4. SISTEMA DE ANIMAÇÃO DE SCROLL (CINEMATIC REVEAL VIA INTERSECTION OBSERVER)
+            const revealElements = document.querySelectorAll('.cinematic-reveal');
+            
+            const observerOptions = {
+                root: null,
+                threshold: 0.1, // Dispara logo ao entrar 10% em tela para manter fluidez
+                rootMargin: "0px 0px -60px 0px"
+            };
+
+            const scrollerObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        // Remove observação para manter o elemento fixado no lugar após surgir
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(element => {
+                scrollerObserver.observe(element);
+            });
+
+            // 5. PARALLAX DISCRETO NA SEÇÃO HERO
+            const parallaxFrame = document.getElementById('parallaxArt');
+            window.addEventListener('scroll', () => {
+                const scrollOffset = window.scrollY;
+                if (window.innerWidth > 1024) {
+                    parallaxFrame.style.transform = `translateY(${scrollOffset * 0.08}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

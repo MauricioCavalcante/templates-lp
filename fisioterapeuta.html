@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dr. Rafael Costa – Fisioterapeuta Especialista. Reabilitação ortopédica, esportiva e neurológica. Terapia manual, pilates clínico e RPG." />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <!-- TODO(security): Mover CSP para header HTTP do servidor em produção -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; frame-ancestors 'self';" />
+  <title>Dr. Rafael Costa | Fisioterapeuta & Reabilitação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+    :root {
+      --blue:      #1a5c8a;
+      --blue-lt:   #2478b5;
+      --blue-dk:   #103d5e;
+      --blue-pale: #e8f3fb;
+      --blue-glow: rgba(26,92,138,.25);
+      --coral:     #e8643a;
+      --coral-lt:  #f07a52;
+      --slate:     #0d1f2d;
+      --slate-mid: #1a3040;
+      --white:     #ffffff;
+      --off-white: #f4f8fc;
+      --gray-100:  #eef3f8;
+      --gray-200:  #d4e0ea;
+      --gray-400:  #8da6bc;
+      --gray-600:  #52728a;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 26px;
+      --shadow-sm: 0 4px 14px rgba(0,0,0,.07);
+      --shadow-md: 0 10px 36px rgba(0,0,0,.11);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,.16);
+    }
+
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--off-white); color:var(--slate); line-height:1.65; overflow-x:hidden; }
+
+    /* ── NAV ── */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1.25rem 6vw; background:rgba(244,248,252,.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(0,0,0,.07); }
+    .nav-logo { font-family:'Space Grotesk',sans-serif; font-size:1.3rem; font-weight:800; color:var(--slate); }
+    .nav-logo span { color:var(--blue-lt); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--gray-600); font-size:.9rem; font-weight:500; text-decoration:none; transition:color .2s; }
+    .nav-links a:hover { color:var(--blue-lt); }
+    .nav-cta { background:linear-gradient(135deg,var(--blue),var(--blue-lt)); color:var(--white); padding:.6rem 1.5rem; border-radius:50px; font-size:.88rem; font-weight:700; text-decoration:none; box-shadow:0 4px 18px var(--blue-glow); transition:transform .2s,box-shadow .2s; }
+    .nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 28px var(--blue-glow); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height:100vh; display:flex; align-items:center;
+      padding:8rem 6vw 6rem;
+      background:linear-gradient(150deg, var(--slate) 0%, var(--slate-mid) 40%, #1a3650 100%);
+      position:relative; overflow:hidden;
+    }
+    .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 70% at 80% 50%,rgba(26,92,138,.35) 0%,transparent 70%); pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; max-width:1200px; margin:0 auto; width:100%; position:relative; z-index:1; }
+    .hero-pill { display:inline-flex; align-items:center; gap:.5rem; background:rgba(255,255,255,.1); border:1.5px solid rgba(255,255,255,.2); color:rgba(255,255,255,.85); border-radius:50px; padding:.4rem 1.1rem; font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:1.5rem; animation:fadeUp .55s ease both; }
+    .hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(2.4rem,4.5vw,3.8rem); font-weight:800; line-height:1.15; color:var(--white); margin-bottom:1.25rem; animation:fadeUp .65s .1s ease both; }
+    .hero h1 em { font-style:normal; color:var(--coral-lt); }
+    .hero p { font-size:1.02rem; color:rgba(255,255,255,.7); max-width:490px; margin-bottom:2.25rem; animation:fadeUp .65s .2s ease both; }
+    .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp .65s .3s ease both; }
+    .btn-coral { background:linear-gradient(135deg,var(--coral),var(--coral-lt)); color:var(--white); padding:.9rem 2rem; border-radius:50px; font-size:.95rem; font-weight:700; text-decoration:none; box-shadow:0 8px 28px rgba(232,100,58,.4); transition:transform .25s,box-shadow .25s; display:inline-flex; align-items:center; gap:.5rem; }
+    .btn-coral:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(232,100,58,.55); }
+    .btn-ghost { border:1.5px solid rgba(255,255,255,.25); color:var(--white); padding:.9rem 2rem; border-radius:50px; font-size:.95rem; font-weight:600; text-decoration:none; transition:background .25s,transform .25s; }
+    .btn-ghost:hover { background:rgba(255,255,255,.1); transform:translateY(-3px); }
+
+    /* hero cards */
+    .hero-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; animation:fadeUp .75s .25s ease both; }
+    .hcard { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius-md); padding:1.5rem; backdrop-filter:blur(8px); transition:transform .3s,background .3s; }
+    .hcard:hover { transform:translateY(-4px); background:rgba(255,255,255,.12); }
+    .hcard.span2 { grid-column:span 2; display:flex; align-items:center; gap:1rem; }
+    .hcard-icon { font-size:1.8rem; }
+    .hcard-num { font-size:2rem; font-weight:800; color:var(--coral-lt); }
+    .hcard-label { font-size:.8rem; color:rgba(255,255,255,.65); margin-top:.25rem; }
+
+    /* ── STATS ── */
+    .stats-strip { background:var(--white); border-top:1px solid var(--gray-200); border-bottom:1px solid var(--gray-200); padding:2.5rem 6vw; }
+    .stats-grid { display:flex; justify-content:center; gap:4rem; flex-wrap:wrap; max-width:900px; margin:0 auto; }
+    .stat-item { text-align:center; }
+    .stat-num { font-size:2.5rem; font-weight:800; color:var(--blue); }
+    .stat-label { font-size:.82rem; color:var(--gray-400); font-weight:500; margin-top:.25rem; }
+
+    /* ── SEÇÃO BASE ── */
+    section { padding:6rem 6vw; }
+    .section-tag { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--blue-lt); margin-bottom:.75rem; }
+    .section-title { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.9rem,3.2vw,2.7rem); line-height:1.2; margin-bottom:1rem; color:var(--slate); font-weight:800; }
+    .section-sub { font-size:1rem; color:var(--gray-600); max-width:560px; margin-bottom:3rem; line-height:1.7; }
+    .centered { text-align:center; }
+    .centered .section-sub { margin-left:auto; margin-right:auto; }
+
+    /* ── ABOUT ── */
+    .about { background:var(--white); }
+    .about-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:5rem; align-items:center; max-width:1100px; margin:0 auto; }
+    .about-frame { aspect-ratio:3/4; border-radius:var(--radius-lg); background:linear-gradient(155deg,var(--blue-pale) 0%,#c8dff0 60%,#aacce8 100%); border:1.5px solid rgba(26,92,138,.15); box-shadow:var(--shadow-lg); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+    .about-float { position:absolute; bottom:-1rem; right:-1.5rem; background:var(--white); border-radius:var(--radius-md); padding:1.25rem 1.5rem; box-shadow:var(--shadow-md); border:1.5px solid rgba(0,0,0,.06); }
+    .about-float strong { display:block; font-size:1.8rem; font-weight:800; color:var(--blue); line-height:1; }
+    .about-float span { font-size:.78rem; color:var(--gray-400); }
+    .cref-badge { position:absolute; top:1.5rem; left:-1.5rem; background:linear-gradient(135deg,var(--blue),var(--blue-lt)); color:var(--white); border-radius:var(--radius-md); padding:.75rem 1.25rem; font-size:.78rem; font-weight:700; box-shadow:var(--shadow-md); }
+    .about-pills { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.75rem; }
+    .pill { background:var(--blue-pale); border:1.5px solid rgba(26,92,138,.2); color:var(--blue-dk); border-radius:50px; padding:.35rem .9rem; font-size:.8rem; font-weight:600; }
+    .about-text { font-size:.95rem; color:var(--gray-600); line-height:1.8; margin-bottom:1.25rem; }
+
+    /* ── SERVIÇOS ── */
+    .services { background:var(--gray-100); }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:1100px; margin:0 auto; }
+    .service-card { background:var(--white); border-radius:var(--radius-lg); padding:2rem 1.75rem; border:1.5px solid var(--gray-200); box-shadow:var(--shadow-sm); transition:transform .3s,box-shadow .3s,border-color .3s; position:relative; overflow:hidden; }
+    .service-card::after { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--blue),var(--blue-lt)); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(26,92,138,.25); }
+    .service-card:hover::after { transform:scaleX(1); }
+    .s-icon-wrap { width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg,rgba(26,92,138,.1),rgba(26,92,138,.05)); border:1.5px solid rgba(26,92,138,.2); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1.25rem; }
+    .service-card h3 { font-size:1rem; font-weight:700; margin-bottom:.6rem; color:var(--slate); }
+    .service-card p { font-size:.87rem; color:var(--gray-600); line-height:1.65; }
+    .s-tag { display:inline-block; margin-top:1rem; font-size:.75rem; font-weight:700; color:var(--blue); background:var(--blue-pale); border-radius:50px; padding:.25rem .9rem; }
+
+    /* ── DEPOIMENTOS ── */
+    .testimonials { background:var(--white); }
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:1100px; margin:0 auto; }
+    .test-card { background:var(--off-white); border-radius:var(--radius-lg); padding:2rem; border:1.5px solid var(--gray-200); box-shadow:var(--shadow-sm); transition:transform .3s,box-shadow .3s; }
+    .test-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .stars { color:#d97706; margin-bottom:.75rem; font-size:.9rem; }
+    .test-text { font-size:.9rem; color:var(--gray-600); line-height:1.7; font-style:italic; margin-bottom:1.5rem; }
+    .test-author { display:flex; align-items:center; gap:.75rem; }
+    .test-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue-lt)); color:var(--white); font-weight:700; font-size:.88rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .test-name { font-size:.9rem; font-weight:700; color:var(--slate); }
+    .test-dur { font-size:.78rem; color:var(--gray-400); }
+
+    /* ── CTA ── */
+    .cta-band { background:linear-gradient(135deg,var(--blue-dk) 0%,var(--blue) 55%,var(--blue-lt) 100%); padding:6rem 6vw; text-align:center; position:relative; overflow:hidden; }
+    .cta-band::before { content:''; position:absolute; top:-50%; left:-10%; width:50%; height:200%; background:rgba(255,255,255,.05); transform:skewX(-15deg); }
+    .cta-band h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,3.5vw,2.8rem); font-weight:800; color:var(--white); margin-bottom:1rem; position:relative; z-index:1; }
+    .cta-band p { color:rgba(255,255,255,.85); font-size:1.05rem; margin-bottom:2.5rem; max-width:520px; margin-left:auto; margin-right:auto; position:relative; z-index:1; }
+    .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+    .btn-white { background:var(--white); color:var(--blue-dk); padding:.9rem 2.25rem; border-radius:50px; font-weight:800; font-size:.95rem; text-decoration:none; box-shadow:0 8px 28px rgba(0,0,0,.15); transition:transform .25s; display:inline-flex; align-items:center; gap:.5rem; }
+    .btn-white:hover { transform:translateY(-3px); }
+    .btn-glass { border:2px solid rgba(255,255,255,.5); color:var(--white); padding:.9rem 2.25rem; border-radius:50px; font-weight:700; font-size:.95rem; text-decoration:none; transition:background .25s,transform .25s; }
+    .btn-glass:hover { background:rgba(255,255,255,.1); transform:translateY(-3px); }
+
+    /* ── CONTATO ── */
+    .contact { background:var(--off-white); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:5rem; max-width:1100px; margin:0 auto; align-items:start; }
+    .info-items { display:flex; flex-direction:column; gap:1.25rem; }
+    .info-item { display:flex; gap:1rem; align-items:flex-start; background:var(--white); border-radius:var(--radius-md); padding:1.25rem; border:1.5px solid var(--gray-200); box-shadow:var(--shadow-sm); transition:border-color .25s; }
+    .info-item:hover { border-color:rgba(26,92,138,.3); }
+    .info-icon { width:44px; height:44px; flex-shrink:0; border-radius:12px; background:linear-gradient(135deg,rgba(26,92,138,.1),rgba(26,92,138,.05)); border:1.5px solid rgba(26,92,138,.18); display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+    .info-label { font-size:.78rem; color:var(--gray-400); font-weight:500; margin-bottom:.2rem; }
+    .info-value { font-size:.95rem; font-weight:600; color:var(--slate); }
+    /* TODO(security): CSRF token e validação server-side antes de produção */
+    .contact-form { display:flex; flex-direction:column; gap:1rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:.4rem; }
+    .form-group label { font-size:.82rem; color:var(--gray-600); font-weight:600; }
+    .form-group input,.form-group select,.form-group textarea { border:1.5px solid var(--gray-200); border-radius:var(--radius-sm); padding:.8rem 1rem; font-family:'Inter',sans-serif; font-size:.92rem; color:var(--slate); outline:none; background:var(--white); transition:border-color .25s,box-shadow .25s; }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--blue-lt); box-shadow:0 0 0 3px rgba(26,92,138,.12); }
+    .form-group textarea { resize:vertical; min-height:110px; }
+    .btn-form { background:linear-gradient(135deg,var(--blue-dk),var(--blue-lt)); color:var(--white); border:none; padding:.9rem 2rem; border-radius:50px; font-size:.95rem; font-weight:700; cursor:pointer; box-shadow:0 8px 28px rgba(26,92,138,.35); transition:transform .25s,box-shadow .25s; }
+    .btn-form:hover { transform:translateY(-2px); box-shadow:0 12px 38px rgba(26,92,138,.5); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--slate); color:rgba(255,255,255,.7); padding:2.5rem 6vw; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-logo { font-family:'Space Grotesk',sans-serif; font-size:1.15rem; font-weight:800; color:var(--white); }
+    .footer-logo span { color:#7ab8e0; }
+    footer p { font-size:.82rem; }
+    .footer-links { display:flex; gap:1.5rem; }
+    .footer-links a { font-size:.82rem; color:rgba(255,255,255,.5); text-decoration:none; transition:color .2s; }
+    .footer-links a:hover { color:#7ab8e0; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+    .fade-in { transition:opacity .7s ease,transform .7s ease; }
+    .js-ready .fade-in { opacity:0; transform:translateY(22px); }
+    .js-ready .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:960px) { .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; gap:3rem; } .hero-cards { display:none; } .services-grid,.test-grid { grid-template-columns:1fr 1fr; } .nav-links { display:none; } }
+    @media(max-width:600px) { .services-grid,.test-grid { grid-template-columns:1fr; } .form-row { grid-template-columns:1fr; } .stats-grid { gap:2rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. Rafael <span>Costa</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta" id="nav-cta-btn">Agendar Avaliação</a>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-pill">CREFITO · Fisioterapeuta Especialista</div>
+      <h1>Recupere o movimento,<br>viva sem <em>limitações</em></h1>
+      <p>Reabilitação ortopédica, esportiva e neurológica com avaliação cinesiológica precisa, terapia manual e tecnologia de ponta.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-coral" id="hero-cta-btn">💪 Agendar Avaliação</a>
+        <a href="#servicos" class="btn-ghost" id="hero-serv-btn">Ver serviços</a>
+      </div>
+    </div>
+    <div class="hero-cards" aria-hidden="true">
+      <div class="hcard"><div class="hcard-icon">🏃</div><div class="hcard-num">3.000+</div><div class="hcard-label">Pacientes reabilitados</div></div>
+      <div class="hcard"><div class="hcard-icon">🏆</div><div class="hcard-num">12+</div><div class="hcard-label">Anos de especialidade</div></div>
+      <div class="hcard span2"><div class="hcard-icon">⚡</div><div><div class="hcard-num" style="font-size:1.4rem;">Avaliação gratuita</div><div class="hcard-label">Para novos pacientes</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item fade-in"><div class="stat-num">12+</div><div class="stat-label">Anos de atuação</div></div>
+    <div class="stat-item fade-in"><div class="stat-num">3k+</div><div class="stat-label">Pacientes atendidos</div></div>
+    <div class="stat-item fade-in"><div class="stat-num">97%</div><div class="stat-label">Satisfação geral</div></div>
+    <div class="stat-item fade-in"><div class="stat-num">5</div><div class="stat-label">Especialidades</div></div>
+  </div>
+</div>
+
+<section class="about" id="sobre">
+  <div class="about-grid">
+    <div style="position:relative;" class="fade-in" aria-hidden="true">
+      <div class="about-frame">
+        <svg viewBox="0 0 200 300" width="60%" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="90" rx="52" ry="52" fill="rgba(26,92,138,0.3)"/>
+          <path d="M15 300 Q15 175 100 165 Q185 175 185 300Z" fill="rgba(26,92,138,0.2)"/>
+        </svg>
+      </div>
+      <div class="about-float"><strong>2012</strong><span>UNICAMP – Fisioterapia</span></div>
+      <div class="cref-badge">CREFITO-3 · 45678</div>
+    </div>
+    <div class="fade-in">
+      <div class="section-tag">Sobre o fisioterapeuta</div>
+      <h2 class="section-title">Dr. Rafael Costa</h2>
+      <div class="about-pills">
+        <span class="pill">Ortopedia</span>
+        <span class="pill">Esportiva</span>
+        <span class="pill">Terapia Manual</span>
+        <span class="pill">Pilates Clínico</span>
+        <span class="pill">RPG</span>
+        <span class="pill">Dry Needling</span>
+      </div>
+      <p class="about-text">Formado pela UNICAMP com especialização em Fisioterapia Ortopédica e Traumatológica (COFFITO). Membro da Sociedade Brasileira de Fisioterapia e consultor de atletas de alto rendimento.</p>
+      <p class="about-text">Minha abordagem é baseada em avaliação cinesiológica completa, diagnóstico preciso e protocolos baseados em evidências científicas — garantindo alta de qualidade e reabilitação duradoura.</p>
+      <a href="#contato" class="btn-coral" id="about-cta-btn" style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:.5rem;">Agendar avaliação gratuita</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="centered fade-in">
+      <div class="section-tag">Tratamentos</div>
+      <h2 class="section-title">Especialidades e técnicas</h2>
+      <p class="section-sub">Protocolos modernos e individualizados para cada paciente e cada fase da reabilitação.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in"><div class="s-icon-wrap">🦴</div><h3>Fisioterapia Ortopédica</h3><p>Reabilitação pós-cirúrgica, lesões musculoesqueléticas, dores articulares e tendinosas.</p><span class="s-tag">Ortopedia</span></div>
+      <div class="service-card fade-in"><div class="s-icon-wrap">⚽</div><h3>Reabilitação Esportiva</h3><p>Retorno seguro ao esporte após lesões — protocolo acelerado para atletas profissionais e amadores.</p><span class="s-tag">Esportiva</span></div>
+      <div class="service-card fade-in"><div class="s-icon-wrap">🤲</div><h3>Terapia Manual</h3><p>Mobilização articular, manipulação vertebral, mulligan, maitland e mobilização neural.</p><span class="s-tag">Manual</span></div>
+      <div class="service-card fade-in"><div class="s-icon-wrap">🧘</div><h3>Pilates Clínico</h3><p>Fortalecimento do core, melhora postural e prevenção de lesões com supervisão especializada.</p><span class="s-tag">Pilates</span></div>
+      <div class="service-card fade-in"><div class="s-icon-wrap">📐</div><h3>RPG – Postural</h3><p>Reeducação Postural Global para correção de desvios, escoliose, hipercifose e lordose.</p><span class="s-tag">Postura</span></div>
+      <div class="service-card fade-in"><div class="s-icon-wrap">💉</div><h3>Dry Needling</h3><p>Agulhamento seco para tratamento de pontos gatilho miofasciais e alívio de dores crônicas.</p><span class="s-tag">Técnica avançada</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="depoimentos">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="centered fade-in">
+      <div class="section-tag">Depoimentos</div>
+      <h2 class="section-title">O que dizem nossos pacientes</h2>
+      <p class="section-sub">Mais de 3.000 pacientes recuperados em 12 anos de atuação.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card fade-in"><div class="stars">★★★★★</div><p class="test-text">"Após a cirurgia no joelho, eu não acreditava que voltaria a correr. Com o Dr. Rafael voltei a competir em 4 meses. Trabalho excepcional!"</p><div class="test-author"><div class="test-avatar">MO</div><div><div class="test-name">Marcos O.</div><div class="test-dur">Reabilitação esportiva</div></div></div></div>
+      <div class="test-card fade-in"><div class="stars">★★★★★</div><p class="test-text">"Tinha dores na coluna há 3 anos. Em 8 semanas de terapia manual e pilates, a dor foi embora. Profissional incrível, muito atencioso."</p><div class="test-author"><div class="test-avatar">PS</div><div><div class="test-name">Patricia S.</div><div class="test-dur">Coluna · Pilates Clínico</div></div></div></div>
+      <div class="test-card fade-in"><div class="stars">★★★★★</div><p class="test-text">"O dry needling foi revelador! Eliminei uma contratura que carregava há anos em poucas sessões. Recomendo sem hesitar!"</p><div class="test-author"><div class="test-avatar">GB</div><div><div class="test-name">Guilherme B.</div><div class="test-dur">Dry Needling</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band fade-in">
+  <h2>Recupere sua qualidade de vida</h2>
+  <p>Avaliação gratuita para novos pacientes. Diagnóstico preciso, protocolo individualizado e acompanhamento total.</p>
+  <div class="cta-btns">
+    <a href="#contato" class="btn-white" id="cta-main-btn">💪 Agendar Avaliação Gratuita</a>
+    <a href="tel:+551199999999" class="btn-glass" id="cta-phone-btn">📞 Ligar agora</a>
+  </div>
+</div>
+
+<section class="contact" id="contato">
+  <div class="contact-grid">
+    <div class="fade-in">
+      <div class="section-tag">Localização e contato</div>
+      <h2 class="section-title">Agende sua avaliação</h2>
+      <p class="section-sub" style="margin-bottom:2rem;">Primeira avaliação cinesiológica gratuita para novos pacientes.</p>
+      <div class="info-items">
+        <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Endereço</div><div class="info-value">R. da Consolação, 800 – sala 202<br>São Paulo – SP</div></div></div>
+        <div class="info-item"><div class="info-icon">📱</div><div><div class="info-label">WhatsApp</div><div class="info-value">(11) 95555-5555</div></div></div>
+        <div class="info-item"><div class="info-icon">⏰</div><div><div class="info-label">Horário</div><div class="info-value">Seg–Sex: 07h–20h · Sáb: 08h–14h</div></div></div>
+        <div class="info-item"><div class="info-icon">💳</div><div><div class="info-label">Convênios e pagamento</div><div class="info-value">Unimed, Bradesco, Amil · Particular</div></div></div>
+      </div>
+    </div>
+    <!-- TODO(security): CSRF token e validação server-side antes de produção -->
+    <form class="contact-form fade-in" id="contact-form" novalidate>
+      <div class="section-tag">Solicitação de agendamento</div>
+      <div class="form-row">
+        <div class="form-group"><label for="name">Nome</label><input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name" required /></div>
+        <div class="form-group"><label for="phone">Telefone</label><input type="tel" id="phone" name="phone" placeholder="(11) 00000-0000" autocomplete="tel" required /></div>
+      </div>
+      <div class="form-group"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" required /></div>
+      <div class="form-group"><label for="specialty">Tipo de tratamento</label>
+        <select id="specialty" name="specialty" required>
+          <option value="">Selecione</option>
+          <option value="ortopedica">Fisioterapia Ortopédica</option>
+          <option value="esportiva">Reabilitação Esportiva</option>
+          <option value="manual">Terapia Manual</option>
+          <option value="pilates">Pilates Clínico</option>
+          <option value="rpg">RPG</option>
+          <option value="needling">Dry Needling</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="message">Descreva o problema (opcional)</label><textarea id="message" name="message" placeholder="Onde está a dor, há quanto tempo, se fez cirurgia..."></textarea></div>
+      <button type="submit" class="btn-form" id="submit-btn">Solicitar avaliação gratuita</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Dr. Rafael <span>Costa</span></div>
+  <p>© 2025 Dr. Rafael Costa · Fisioterapeuta · CREFITO-3 45678</p>
+  <div class="footer-links"><a href="#">Privacidade</a><a href="#">LGPD</a><a href="#contato">Contato</a></div>
+</footer>
+
+<script>
+  (function () {
+    'use strict';
+    document.documentElement.classList.add('js-ready');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { observer.observe(el); });
+    var form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // TODO(security): Enviar via fetch com CSRF token para endpoint backend
+        var btn = document.getElementById('submit-btn');
+        btn.disabled = true;
+        btn.textContent = '✅ Solicitação enviada! Entraremos em contato.';
+        btn.style.background = 'linear-gradient(135deg,#103d5e,#2478b5)';
+      });
+    }
+  }());
+</script>
+</body>
+</html>
