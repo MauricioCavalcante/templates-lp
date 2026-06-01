@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura • Dermatologia & Estética Avançada</title>
+    
+    <!-- Meta Tags para Segurança e Otimização SEO -->
+    <meta name="description" content="Clínica Aura. Dermatologia e estética avançada baseada em tecnologia de luz e rejuvenescimento biológico. Protocolos individuais de alta costura para a sua pele.">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    
+    <!-- Tipografia Clássica, Técnica e Contemporânea -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Atributos de Identidade Visual --- */
+        :root {
+            --color-bg-left: #F3EFE9; /* Argila de Linho / Warm Light Clay (Painel Fixo) */
+            --color-bg-right: #FAF8F5; /* Areia de Alabastro / Warm Cream (Painel Rolável) */
+            --color-bg-card: #FFFFFF;
+            --color-text-dark: #2F2A25; /* Taupe Escuro Esculpido */
+            --color-text-muted: #6E6259; /* Taupe Médio Clássico */
+            --color-brand: #1C2E28; /* Verde Esmeralda Imperial Profundo */
+            --color-gold: #C5A47E; /* Ouro Champagne */
+            --color-gold-muted: rgba(197, 164, 126, 0.12);
+            --color-rose: #EADACF; /* Rose/Blush Muted */
+            --color-border: #E8E2D7; /* Borda Gesso Suave */
+            --color-accent-light: #FDFCF9;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --bezier-cinematic: cubic-bezier(0.25, 1, 0.22, 1);
+        }
+
+        /* --- Reset de Layout --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-bg-right);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            background-color: var(--color-bg-right);
+        }
+
+        /* --- Elementos de Micro-Experiência Interativa --- */
+        
+        /* Barra de Progresso Superior */
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--color-rose), var(--color-gold));
+            z-index: 2000;
+        }
+
+        /* Cursor Customizado com Rastro */
+        .luxury-cursor {
+            width: 6px; height: 6px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+        }
+        .luxury-cursor-follower {
+            width: 34px; height: 34px;
+            border: 1px solid var(--color-gold);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: width 0.4s var(--bezier-cinematic), height 0.4s var(--bezier-cinematic), background-color 0.4s ease;
+            will-change: transform;
+        }
+
+        body.hovering .luxury-cursor {
+            width: 0px; height: 0px;
+        }
+        body.hovering .luxury-cursor-follower {
+            width: 50px; height: 50px;
+            background-color: rgba(28, 46, 40, 0.03);
+            border-color: var(--color-brand);
+        }
+
+        /* --- NOVO ESQUELETO DE LAYOUT: SPLIT-SCREEN TELA DIVIDIDA --- */
+        .split-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        /* PAINEL ESQUERDO (FIXO) */
+        .left-panel {
+            width: 40%;
+            height: 100vh;
+            position: fixed;
+            left: 0; top: 0;
+            background-color: var(--color-bg-left);
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px;
+            z-index: 100;
+        }
+
+        .left-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .brand-monogram {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--color-brand);
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .brand-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+        }
+
+        /* Instalação Digital: Luminous Skin Grid */
+        .skin-grid-container {
+            margin: 40px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skin-grid-label {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+        }
+
+        .luminous-skin-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .skin-cell {
+            aspect-ratio: 1;
+            border: 1px solid rgba(110, 98, 89, 0.15);
+            border-radius: 4px;
+            transition: all 0.5s var(--bezier-cinematic);
+            cursor: crosshair;
+        }
+
+        .skin-cell:hover,
+        .skin-cell.laser-active {
+            background-color: var(--color-gold);
+            border-color: var(--color-gold);
+            transform: scale(1.15);
+            box-shadow: 0 0 12px var(--color-gold);
+        }
+
+        /* Menu de Navegação Vertical */
+        .left-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .left-menu a {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .left-menu a:hover,
+        .left-menu a.active {
+            color: var(--color-brand);
+            transform: translateX(6px);
+        }
+
+        .left-menu-dot {
+            width: 5px;
+            height: 5px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .left-menu a.active .left-menu-dot {
+            transform: scale(1);
+        }
+
+        /* PAINEL DIREITO (ROLÁVEL) */
+        .right-panel {
+            width: 60%;
+            margin-left: 40%; /* Desloca o painel para não sobrepor o fixo */
+            background-color: var(--color-bg-right);
+            min-height: 100vh;
+        }
+
+        /* --- COMPACT MOBILE HEADER --- */
+        .mobile-header {
+            display: none;
+        }
+
+        /* --- TIPOGRAFIA DE LUXO --- */
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 4.2rem;
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--color-brand);
+        }
+        h1 em {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--color-gold);
+        }
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 300;
+            line-height: 1.15;
+            color: var(--color-brand);
+        }
+        h2 em {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--color-gold);
+        }
+        h3 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--color-brand);
+        }
+        p {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--color-text-muted);
+            font-weight: 300;
+        }
+        .label-track {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-gold);
+            display: block;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* --- BOTÃO DE AGENDAMENTO --- */
+        .btn-luxury-interactive {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 45px;
+            background-color: var(--color-brand);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            border: 1px solid var(--color-brand);
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s var(--bezier-cinematic);
+            cursor: pointer;
+        }
+        .btn-luxury-interactive::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background-color: var(--color-gold);
+            transition: left 0.5s var(--bezier-cinematic);
+            z-index: 1;
+        }
+        .btn-luxury-interactive:hover {
+            color: var(--color-brand);
+            border-color: var(--color-gold);
+        }
+        .btn-luxury-interactive:hover::before {
+            left: 0;
+        }
+        .btn-luxury-interactive span {
+            position: relative;
+            z-index: 2;
+        }
+        .btn-luxury-interactive svg {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s var(--bezier-cinematic);
+            fill: currentColor;
+        }
+        .btn-luxury-interactive:hover svg {
+            transform: translateX(6px);
+        }
+
+        /* --- ANIMAÇÕES DE REVELAÇÃO --- */
+        .cinematic-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(6px);
+            transition: opacity 1s var(--bezier-cinematic), transform 1s var(--bezier-cinematic), filter 0.8s var(--bezier-cinematic);
+            will-change: transform, opacity, filter;
+        }
+
+        .cinematic-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .delay-xs { transition-delay: 0.1s; }
+        .delay-sm { transition-delay: 0.2s; }
+        .delay-md { transition-delay: 0.3s; }
+
+        /* --- SEÇÕES DO CONTEÚDO --- */
+        .content-section {
+            padding: 120px 10%;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        /* HERO EDITORIAL */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-top: 35px;
+            margin-bottom: 50px;
+            max-width: 620px;
+        }
+
+        /* MANIFESTO SECTION */
+        .manifesto-section {
+            background-color: var(--color-bg-card);
+        }
+
+        .manifesto-section p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+        }
+
+        .manifesto-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* TRATAMENTOS: PILHA VERTICAL (NOVO ESQUELETO) */
+        .procedures-section {
+            background-color: var(--color-accent-light);
+        }
+
+        .procedures-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .procedure-card-vertical {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: 45px 50px;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: 0.35fr 1fr;
+            gap: 40px;
+            align-items: center;
+            transition: all 0.5s var(--bezier-cinematic);
+        }
+
+        .procedure-card-vertical:hover {
+            border-color: var(--color-gold);
+            transform: translateX(8px);
+            box-shadow: 0 20px 40px rgba(110, 98, 89, 0.04);
+        }
+
+        .proc-info-left {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-right: 1px solid var(--color-border);
+            padding-right: 30px;
+        }
+
+        .proc-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--color-gold);
+        }
+
+        .proc-layer-tag {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            background-color: var(--color-bg-left);
+            color: var(--color-text-muted);
+            padding: 6px 12px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .proc-info-right h3 {
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .proc-info-right p {
+            font-size: 0.98rem;
+        }
+
+        /* WIDGET INTERATIVO: SKIN ASSESSMENT */
+        .assessment-section {
+            background-color: var(--color-bg-card);
+        }
+
+        .assessment-widget-box {
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg-left);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            margin-top: 50px;
+            box-shadow: 0 15px 30px rgba(110, 98, 89, 0.02);
+        }
+
+        .assess-header {
+            padding: 40px 50px 30px 50px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .assess-grid-inputs {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .assess-col-left {
+            padding: 45px 50px;
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .assess-col-right {
+            padding: 45px 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .assess-group-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .assess-options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .assess-btn {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: 16px 20px;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--color-text-dark);
+        }
+
+        .assess-btn:hover {
+            border-color: var(--color-gold);
+        }
+
+        .assess-btn.active {
+            background-color: var(--color-brand);
+            color: #FFFFFF;
+            border-color: var(--color-brand);
+        }
+
+        .assess-grid-hor {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        /* Painel de Resultados do Widget */
+        .assess-output-panel {
+            padding: 50px;
+            background-color: var(--color-accent-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .assess-result-info {
+            flex-grow: 1;
+            max-width: 600px;
+        }
+
+        .assess-result-tag {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .assess-result-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-brand);
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+
+        .assess-result-text {
+            font-size: 0.98rem;
+        }
+
+        /* DOSSIÊ CLÍNICO */
+        .dossier-section {
+            background-color: var(--color-accent-light);
+        }
+
+        .dossier-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .dossier-table {
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg-card);
+        }
+
+        .dossier-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .dossier-row:last-child {
+            border-bottom: none;
+        }
+
+        .dossier-row:nth-child(even) {
+            background-color: var(--color-accent-light);
+        }
+
+        .dossier-cell {
+            padding: 20px 24px;
+            font-size: 0.9rem;
+        }
+
+        .dossier-cell-label {
+            font-weight: 500;
+            border-right: 1px solid var(--color-border);
+            color: var(--color-text-dark);
+        }
+
+        .dossier-cell-value {
+            font-family: var(--font-mono);
+            color: var(--color-gold);
+            font-weight: 500;
+        }
+
+        /* CTA AGENDAMENTO */
+        .cta-section {
+            background-color: var(--color-bg-right);
+            text-align: center;
+        }
+
+        .cta-box {
+            border: 1px solid var(--color-border);
+            padding: 80px 40px;
+            background-color: var(--color-bg-card);
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid var(--color-gold-muted);
+            pointer-events: none;
+        }
+
+        .cta-box h2 {
+            font-size: 3.6rem;
+            margin-bottom: 25px;
+        }
+
+        .cta-box p {
+            margin-bottom: 45px;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 60px 10%;
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-bg-right);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            color: var(--color-text-dark);
+            text-decoration: none;
+        }
+
+        /* --- RESPONSIVIDADE INTELIGENTE --- */
+        @media (max-width: 1200px) {
+            h1 { font-size: 3.4rem; }
+            h2 { font-size: 2.6rem; }
+            .procedure-card-vertical {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .proc-info-left {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+                padding-right: 0;
+                padding-bottom: 20px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .assess-grid-inputs {
+                grid-template-columns: 1fr;
+            }
+            .assess-col-left {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+            .assess-output-panel {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            /* Colapso total do Split-Screen para fluxo normal */
+            .split-container {
+                flex-direction: column;
+            }
+
+            .left-panel {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 40px 6%;
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .skin-grid-container {
+                display: none; /* Esconde a animação de células em celular para economizar tela */
+            }
+
+            .left-menu {
+                display: none; /* Esconde menu lateral rotacionado */
+            }
+
+            .right-panel {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            /* Exibe cabeçalho móvel simplificado */
+            .mobile-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%;
+                height: 75px;
+                background-color: rgba(253, 251, 247, 0.96);
+                backdrop-filter: blur(15px);
+                border-bottom: 1px solid var(--color-border);
+                padding: 0 6%;
+                z-index: 1500;
+            }
+
+            .mobile-logo {
+                font-family: var(--font-serif);
+                font-size: 1.4rem;
+                font-weight: 300;
+                color: var(--color-brand);
+                text-decoration: none;
+                letter-spacing: 2px;
+            }
+
+            .mobile-menu-btn {
+                background: none;
+                border: none;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                padding: 5px;
+            }
+
+            .mobile-menu-line {
+                width: 24px;
+                height: 1.5px;
+                background-color: var(--color-brand);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+
+            /* Menu Mobile Overlay */
+            .mobile-menu-overlay {
+                position: fixed;
+                top: 75px; left: 0; width: 100%; height: calc(100vh - 75px);
+                background-color: var(--color-bg-right);
+                z-index: 1400;
+                display: flex;
+                flex-direction: column;
+                padding: 60px 8%;
+                gap: 40px;
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-20px);
+                transition: opacity 0.4s var(--bezier-cinematic), transform 0.4s var(--bezier-cinematic);
+            }
+
+            .mobile-menu-overlay.active {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            .mobile-menu-links {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+                list-style: none;
+            }
+
+            .mobile-menu-links a {
+                font-family: var(--font-serif);
+                font-size: 2.2rem;
+                color: var(--color-brand);
+                text-decoration: none;
+                font-weight: 300;
+            }
+
+            .mobile-menu-btn.active .mobile-menu-line:nth-child(1) {
+                transform: translateY(7.5px) rotate(45deg);
+            }
+            .mobile-menu-btn.active .mobile-menu-line:nth-child(2) {
+                opacity: 0;
+            }
+            .mobile-menu-btn.active .mobile-menu-line:nth-child(3) {
+                transform: translateY(-7.5px) rotate(-45deg);
+            }
+
+            body {
+                padding-top: 75px;
+            }
+
+            .content-section {
+                padding: 80px 6%;
+            }
+
+            .dossier-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            .luxury-cursor, .luxury-cursor-follower {
+                display: none !important;
+            }
+            body {
+                cursor: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Micro-UX: Leitura Elástica -->
+    <div class="scroll-progress-bar" id="progressBar"></div>
+
+    <!-- Micro-UX: Cursor Magnético de Luxo -->
+    <div class="luxury-cursor" id="customCursor"></div>
+    <div class="luxury-cursor-follower" id="customCursorFollower"></div>
+
+    <!-- NAVEGAÇÃO MOBILE COMPACTA -->
+    <header class="mobile-header">
+        <a href="#inicio" class="mobile-logo">AURA</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir Menu">
+            <span class="mobile-menu-line"></span>
+            <span class="mobile-menu-line"></span>
+            <span class="mobile-menu-line"></span>
+        </button>
+    </header>
+
+    <!-- MENU MOBILE EXPANDIDO -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <ul class="mobile-menu-links">
+            <li><a href="#manifesto" class="mobile-nav-link">Manifesto</a></li>
+            <li><a href="#procedimentos" class="mobile-nav-link">Tratamentos</a></li>
+            <li><a href="#analise" class="mobile-nav-link">Análise</a></li>
+            <li><a href="#dossie" class="mobile-nav-link">Dossiê</a></li>
+            <li><a href="#agendamento" class="mobile-nav-link">Agendar</a></li>
+        </ul>
+    </div>
+
+    <!-- RECIPIENTE PRINCIPAL DUAL-COLUMN -->
+    <div class="split-container">
+        
+        <!-- PAINEL ESQUERDO (FIXO EM DESKTOP) -->
+        <aside class="left-panel">
+            <div class="left-header">
+                <a href="#inicio" class="brand-monogram">AURA</a>
+                <span class="brand-subtitle">Dermatologia & Estética</span>
+            </div>
+
+            <!-- Animação Luminous Skin Cell Grid -->
+            <div class="skin-grid-container">
+                <span class="skin-grid-label">[Cell Rejuvenation sweep // Active]</span>
+                <div class="luminous-skin-grid" id="skinGrid">
+                    <!-- Gerado e controlado dinamicamente via JS de forma limpa -->
+                    <div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div>
+                    <div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div>
+                    <div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div>
+                    <div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div>
+                    <div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div>
+                    <div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div><div class="skin-cell"></div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="left-menu">
+                    <li><a href="#manifesto" class="nav-link"><span class="left-menu-dot"></span>Manifesto</a></li>
+                    <li><a href="#procedimentos" class="nav-link"><span class="left-menu-dot"></span>Tratamentos</a></li>
+                    <li><a href="#analise" class="nav-link"><span class="left-menu-dot"></span>Análise</a></li>
+                    <li><a href="#dossie" class="nav-link"><span class="left-menu-dot"></span>Dossiê</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- PAINEL DIREITO (ROLÁVEL) -->
+        <main class="right-panel">
+
+            <!-- HERO SECTION -->
+            <section class="content-section hero-section" id="inicio">
+                <div class="hero-text cinematic-reveal">
+                    <span class="label-track">Alta Dermatologia Clínica</span>
+                    <h1>A pele é a sua <em>assinatura de luz</em>.</h1>
+                    <p>Onde a alta tecnologia médica encontra a sensibilidade estética. Protocolos integrados de rejuvenescimento cutâneo e modulação dérmica sob medida.</p>
+                    <a href="#analise" class="btn-luxury-interactive">
+                        <span>Iniciar Diagnóstico de Pele</span>
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.25 2.75L13 7.5L8.25 12.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12.25 7.5H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- MANIFESTO SECTION -->
+            <section class="content-section manifesto-section" id="manifesto">
+                <span class="label-track cinematic-reveal">O Manifesto</span>
+                <h2 class="cinematic-reveal delay-xs" style="margin-bottom: 40px;">A Reestruturação Biológica Celular</h2>
+                <div class="cinematic-reveal delay-sm">
+                    <p>Rejeitamos o artifício que descaracteriza a sua identidade. Acreditamos na dermatologia como uma ciência de regeneração — estimulando as próprias células a produzirem colágeno, organizando o relevo dérmico e restaurando a luminosidade que o tempo atenua.</p>
+                </div>
+            </section>
+
+            <!-- TRATAMENTOS (PILHA VERTICAL EDITORIAL) -->
+            <section class="content-section procedures-section" id="procedimentos">
+                <span class="label-track cinematic-reveal">Tecnologias de Elite</span>
+                <h2 class="cinematic-reveal delay-xs">Procedimentos de Precisão</h2>
+                
+                <div class="procedures-stack">
+                    <!-- Cartão 01 -->
+                    <div class="procedure-card-vertical cinematic-reveal">
+                        <div class="proc-info-left">
+                            <span class="proc-num">01 / LIFTING</span>
+                            <span class="proc-layer-tag">Camada: SMAS</span>
+                        </div>
+                        <div class="proc-info-right">
+                            <h3>Ultraformer MPT</h3>
+                            <p>Ultrassom micro e macrofocado de última geração. Atua nas camadas profundas e no SMAS (músculo facial) para ancoragem muscular e estímulo vigoroso de colágeno sem tempo de recuperação.</p>
+                        </div>
+                    </div>
+
+                    <!-- Cartão 02 -->
+                    <div class="procedure-card-vertical cinematic-reveal delay-xs">
+                        <div class="proc-info-left">
+                            <span class="proc-num">02 / SKIN QUALITY</span>
+                            <span class="proc-layer-tag">Camada: Epiderme</span>
+                        </div>
+                        <div class="proc-info-right">
+                            <h3>Laser Lavieen</h3>
+                            <p>Tecnologia de laser de túlio não-ablativo que reproduz o efeito "BB Cream" na pele. Trata poros abertos, linhas finas, manchas (melasma) e uniformiza o tom da pele em sessões rápidas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Cartão 03 -->
+                    <div class="procedure-card-vertical cinematic-reveal delay-sm">
+                        <div class="proc-info-left">
+                            <span class="proc-num">03 / SUSTENTAÇÃO</span>
+                            <span class="proc-layer-tag">Camada: Derme Profunda</span>
+                        </div>
+                        <div class="proc-info-right">
+                            <h3>Bioestimulação Vetorial</h3>
+                            <p>Aplicação estratégica de Sculptra ou Radiesse. Substâncias biocompatíveis aplicadas para reestruturar tridimensionalmente os vetores de sustentação da pele e induzir neocolagênese.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WIDGET INTERATIVO: SKIN ASSESSMENT -->
+            <section class="content-section assessment-section" id="analise">
+                <span class="label-track cinematic-reveal">Diagnóstico Digital</span>
+                <h2 class="cinematic-reveal delay-xs">Seletor de Conduta de Pele</h2>
+                
+                <div class="assessment-widget-box cinematic-reveal delay-sm">
+                    <div class="assess-header">
+                        <p style="font-size: 0.95rem;">Selecione os seus parâmetros abaixo para gerar uma recomendação técnica inicial de protocolo clínico.</p>
+                    </div>
+
+                    <div class="assess-grid-inputs">
+                        <div class="assess-col-left">
+                            <div>
+                                <span class="assess-group-label">01 / Principal Queixa Facial</span>
+                                <div class="assess-options-stack" id="assessComplaints">
+                                    <button class="assess-btn active" data-complaint="aging">Linhas de Expressão e Flacidez</button>
+                                    <button class="assess-btn" data-complaint="texture">Poros Abertos ou Oleosidade</button>
+                                    <button class="assess-btn" data-complaint="spots">Manchas, Melasma ou Falta de Brilho</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assess-col-right">
+                            <div>
+                                <span class="assess-group-label">02 / Tipo de Pele</span>
+                                <div class="assess-grid-hor" id="assessTypes">
+                                    <button class="assess-btn active" data-type="dry">Seca</button>
+                                    <button class="assess-btn" data-type="normal">Mista</button>
+                                    <button class="assess-btn" data-type="oily">Oleosa</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saída -->
+                    <div class="assess-output-panel">
+                        <div class="assess-result-info">
+                            <span class="assess-result-tag" id="assessResultTag">Reestruturação & Colágeno</span>
+                            <h3 class="assess-result-title" id="assessResultTitle">Protocolo Firmador Ultraformer</h3>
+                            <p class="assess-result-text" id="assessResultText">Combinação cirúrgica de Ultraformer MPT facial total com bioestimulação vetorial para restaurar as âncoras naturais do rosto e induzir colágeno celular.</p>
+                        </div>
+                        
+                        <a href="https://wa.me/seu-numero" class="btn-luxury-interactive" id="assessCtaBtn" target="_blank">
+                            <span>Reservar Consulta</span>
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.25 2.75L13 7.5L8.25 12.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12.25 7.5H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOSSIÊ CLÍNICO -->
+            <section class="content-section dossier-section" id="dossie">
+                <span class="label-track cinematic-reveal">Segurança Clínica</span>
+                <h2 class="cinematic-reveal delay-xs">Rigor Técnico & Equipamentos</h2>
+                
+                <div class="dossier-grid">
+                    <div class="cinematic-reveal delay-sm">
+                        <p>Todos os tratamentos na Clínica Aura são baseados em evidência científica e aplicados exclusivamente por dermatologistas membros da Sociedade Brasileira de Dermatologia (SBD).</p>
+                        <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-top: 20px;">Nossas tecnologias contam com registro na ANVISA e calibração rígida contínua, oferecendo segurança absoluta contra riscos térmicos ou pigmentares.</p>
+                    </div>
+                    
+                    <div class="dossier-table cinematic-reveal delay-md">
+                        <div class="dossier-row">
+                            <div class="dossier-cell dossier-cell-label">Responsável Técnico</div>
+                            <div class="dossier-cell dossier-cell-value">Membro Titular SBD</div>
+                        </div>
+                        <div class="dossier-row">
+                            <div class="dossier-cell dossier-cell-label">Calibração de Lasers</div>
+                            <div class="dossier-cell dossier-cell-value">Mensal / Técnica</div>
+                        </div>
+                        <div class="dossier-row">
+                            <div class="dossier-cell dossier-cell-label">Registro Tecnológico</div>
+                            <div class="dossier-cell dossier-cell-value">ANVISA Grau III</div>
+                        </div>
+                        <div class="dossier-row">
+                            <div class="dossier-cell dossier-cell-label">Foco de Prevenção</div>
+                            <div class="dossier-cell dossier-cell-value">Barreira Cutânea</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALL TO ACTION -->
+            <section class="content-section cta-section" id="agendamento">
+                <div class="cta-box cinematic-reveal">
+                    <h2>A Harmonização da Própria Natureza</h2>
+                    <p>Os horários mensais de consulta dermatológica são estritamente planejados para garantir o tempo de atendimento individual humanizado de 1h30 por paciente.</p>
+                    <a href="https://wa.me/seu-numero" class="btn-luxury-interactive" id="generalCtaBtn">
+                        <span>Verificar Agenda</span>
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.25 2.75L13 7.5L8.25 12.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12.25 7.5H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                <a href="#inicio" class="footer-logo">AURA</a>
+                <p>&copy; 2026 Clínica Aura Dermatologia de Luxo. Baseada em Ciência e Tecnologia.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- LOGICA E INTERATIVIDADE (JAVASCRIPT) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. PROGRESS BAR
+            const progressBar = document.getElementById('progressBar');
+            window.addEventListener('scroll', () => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalScroll > 0) {
+                    const scrollProgress = window.scrollY / totalScroll;
+                    progressBar.style.width = `${scrollProgress * 100}%`;
+                }
+            });
+
+            // 2. CURSOR DE LUXO COM LERP
+            const cursorDot = document.getElementById('customCursor');
+            const cursorFollower = document.getElementById('customCursorFollower');
+            let mouseX = 0, mouseY = 0;
+            let followerX = 0, followerY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
+            });
+
+            function animateCursor() {
+                const lerp = 0.12;
+                followerX += (mouseX - followerX) * lerp;
+                followerY += (mouseY - followerY) * lerp;
+                cursorFollower.style.left = `${followerX}px`;
+                cursorFollower.style.top = `${followerY}px`;
+                requestAnimationFrame(animateCursor);
+            }
+            requestAnimationFrame(animateCursor);
+
+            // Interação Hover
+            const hoverables = document.querySelectorAll('a, button, .skin-cell');
+            hoverables.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+
+            // 3. MENU MOBILE COMPACTO
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                mobileMenuBtn.classList.toggle('active');
+                mobileMenuOverlay.classList.toggle('active');
+                document.body.style.overflow = mobileMenuOverlay.classList.contains('active') ? 'hidden' : 'auto';
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenuOverlay.classList.contains('active')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 4. ANIMANDO A SKIN CELL GRID (VARREDURA LASER AUTOMATICA)
+            const skinCells = document.querySelectorAll('.skin-cell');
+            
+            function triggerLaserSweep() {
+                // Seleciona um padrão aleatório de células para ativar simulando um laser
+                const numActive = Math.floor(Math.random() * 4) + 3; // entre 3 e 6 células ativas
+                
+                // Desativa todas
+                skinCells.forEach(cell => cell.classList.remove('laser-active'));
+                
+                // Ativa algumas aleatórias
+                for (let i = 0; i < numActive; i++) {
+                    const randIndex = Math.floor(Math.random() * skinCells.length);
+                    skinCells[randIndex].classList.add('laser-active');
+                }
+            }
+            
+            // Inicia sweep periódico
+            setInterval(triggerLaserSweep, 2500);
+            triggerLaserSweep();
+
+            // 5. ATIVAÇÃO DINÂMICA DE LINKS DO NAV DA ESQUERDA
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                threshold: 0.25,
+                rootMargin: "0px 0px -20% 0px"
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            const href = link.getAttribute('href').substring(1);
+                            if (href === id) {
+                                link.classList.add('active');
+                            } else {
+                                link.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(sec => sectionObserver.observe(sec));
+
+            // 6. REVELAÇÃO CINEMÁTICA VIA INTERSECTION OBSERVER
+            const revealElements = document.querySelectorAll('.cinematic-reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.05,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 7. SKIN ASSESSMENT WIDGET (LOGICA INTERATIVA SEGURA CONTRA XSS)
+            const complaintButtons = document.querySelectorAll('[data-complaint]');
+            const typeButtons = document.querySelectorAll('[data-type]');
+            const resultTag = document.getElementById('assessResultTag');
+            const resultTitle = document.getElementById('assessResultTitle');
+            const resultText = document.getElementById('assessResultText');
+            const assessCtaBtn = document.getElementById('assessCtaBtn');
+
+            let currentComplaint = 'aging';
+            let currentType = 'dry';
+
+            const assessData = {
+                aging: {
+                    title: 'Protocolo de Ancoragem & Lifting Vetorial',
+                    text: 'Recomendamos a combinação do Ultraformer MPT para tração muscular profunda, associado a bioestimuladores de colágeno (Radiesse/Sculptra) para repor os vetores estruturais da pele e combater a flacidez.',
+                    tag: 'Reestruturação & Colágeno'
+                },
+                texture: {
+                    title: 'Protocolo Refinador Lavieen & Poros',
+                    text: 'Indicado o uso do Laser Lavieen para renovação da textura com fechamento de poros abertos e controle de oleosidade, combinado a peelings químicos superficiais controlados para maciez imediata.',
+                    tag: 'Uniformização & Sebo-Regulação'
+                },
+                spots: {
+                    title: 'Protocolo Iluminador BB Laser & Melasma',
+                    text: 'Foco na remoção de pigmentação e manchas com Laser de Túlio Lavieen não-ablativo suave, associado à infusão transdérmica de ativos clareadores e antioxidantes de alta absorção celular.',
+                    tag: 'Brilho & Despigmentação'
+                }
+            };
+
+            function updateSkinAssessment() {
+                const data = assessData[currentComplaint];
+                
+                // Atualizações seguras de texto com textContent
+                resultTag.textContent = data.tag;
+                resultTitle.textContent = data.title;
+                resultText.textContent = data.text;
+                
+                const complaintLabel = currentComplaint === 'aging' ? 'Flacidez/Lifting' : currentComplaint === 'texture' ? 'Poros/Textura' : 'Manchas/Melasma';
+                const typeLabel = currentType === 'dry' ? 'Pele Seca' : currentType === 'normal' ? 'Pele Mista' : 'Pele Oleosa';
+
+                const messageText = `Olá! Realizei o diagnóstico no simulador AURA. Queixa: ${complaintLabel} (${typeLabel}). Gostaria de agendar minha consulta dermatológica inicial.`;
+                const encodedMsg = encodeURIComponent(messageText);
+                assessCtaBtn.setAttribute('href', `https://wa.me/5511999999999?text=${encodedMsg}`);
+            }
+
+            complaintButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    complaintButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentComplaint = btn.getAttribute('data-complaint');
+                    updateSkinAssessment();
+                });
+            });
+
+            typeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    typeButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentType = btn.getAttribute('data-type');
+                    updateSkinAssessment();
+                });
+            });
+
+            // Inicializa
+            updateSkinAssessment();
+        });
+    </script>
+</body>
+</html>

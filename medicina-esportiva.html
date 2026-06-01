@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetix • Medicina Esportiva & Ortopedia de Performance</title>
+    
+    <!-- Meta Tags para Segurança e Otimização SEO -->
+    <meta name="description" content="Kinetix. Medicina esportiva de elite e ortopedia de alta performance. Recupere o movimento e otimize seu desempenho físico com técnicas regenerativas avançadas.">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    
+    <!-- Tipografia Esportiva e Técnica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Inter:wght@300;400;500;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Atributos de Identidade Visual --- */
+        :root {
+            --color-bg: #0B0D10; /* Preto Carbono */
+            --color-bg-card: #15181F; /* Grafite Escuro */
+            --color-text-light: #F1F5F9; /* Cinza Aço Claro */
+            --color-text-muted: #94A3B8; /* Cinza Muted */
+            --color-brand: #C5FF30; /* Verde Neon Ácido */
+            --color-brand-muted: rgba(197, 255, 48, 0.15);
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-border-glow: rgba(197, 255, 48, 0.3);
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --bezier-cinematic: cubic-bezier(0.25, 1, 0.22, 1);
+        }
+
+        /* --- Reset de Layout --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-light);
+            overflow-x: hidden;
+            background-color: var(--color-bg);
+        }
+
+        /* --- Elementos de Micro-Experiência Interativa --- */
+        
+        /* Barra de Progresso Superior */
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--color-bg-card), var(--color-brand));
+            z-index: 2000;
+        }
+
+        /* Cursor Customizado com Rastro */
+        .luxury-cursor {
+            width: 6px; height: 6px;
+            background-color: var(--color-brand);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+        }
+        .luxury-cursor-follower {
+            width: 34px; height: 34px;
+            border: 1px solid var(--color-brand);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: width 0.4s var(--bezier-cinematic), height 0.4s var(--bezier-cinematic), background-color 0.4s ease;
+            will-change: transform;
+        }
+
+        body.hovering .luxury-cursor {
+            width: 0px; height: 0px;
+        }
+        body.hovering .luxury-cursor-follower {
+            width: 50px; height: 50px;
+            background-color: rgba(197, 255, 48, 0.05);
+            border-color: var(--color-brand);
+        }
+
+        /* Atmosfera de Fundo (Orbes de Luz Neon) */
+        .ambient-glow-orb {
+            position: fixed;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(197, 255, 48, 0.04) 0%, rgba(11, 13, 16, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+        .orb-1 { top: -200px; right: -100px; animation: floatOrb1 25s infinite alternate ease-in-out; }
+        .orb-2 { bottom: -200px; left: -200px; animation: floatOrb2 30s infinite alternate ease-in-out; }
+
+        @keyframes floatOrb1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-120px, 80px) scale(1.15); }
+        }
+        @keyframes floatOrb2 {
+            0% { transform: translate(0, 0) scale(1.1); }
+            100% { transform: translate(100px, -100px) scale(0.9); }
+        }
+
+        /* --- HEADER E ESQUELETO TÉCNICO DIAGONAL --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 25px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(11, 13, 16, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .brand-logo {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: var(--color-text-light);
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--color-brand);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--color-brand);
+        }
+
+        /* --- TIPOGRAFIA TÉCNICA E ESPORTIVA --- */
+        h1 {
+            font-family: var(--font-sans);
+            font-size: 4.8rem;
+            font-weight: 800;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+        h1 em {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-brand);
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        h2 {
+            font-family: var(--font-sans);
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        h2 em {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-brand);
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        h3 {
+            font-family: var(--font-sans);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        p {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            font-weight: 300;
+        }
+        .label-track {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-brand);
+            display: block;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* --- BOTÃO ESPORTIVO DIAGONAL --- */
+        .btn-tech-interactive {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 45px;
+            background-color: var(--color-brand);
+            color: var(--color-bg);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            border: 1px solid var(--color-brand);
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s var(--bezier-cinematic), background-color 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .btn-tech-interactive::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background-color: #FFFFFF;
+            transition: left 0.5s var(--bezier-cinematic);
+            z-index: 1;
+        }
+
+        .btn-tech-interactive:hover {
+            color: var(--color-bg);
+            border-color: #FFFFFF;
+        }
+
+        .btn-tech-interactive:hover::before {
+            left: 0;
+        }
+
+        .btn-tech-interactive span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-tech-interactive svg {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s var(--bezier-cinematic);
+            fill: currentColor;
+        }
+
+        .btn-tech-interactive:hover svg {
+            transform: translateX(6px);
+        }
+
+        /* Botão Secundário Técnico */
+        .btn-tech-outline {
+            display: inline-flex;
+            align-items: center;
+            padding: 20px 40px;
+            border: 1px solid var(--color-border);
+            background: none;
+            color: var(--color-text-light);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-tech-outline:hover {
+            border-color: var(--color-brand);
+            color: var(--color-brand);
+            background-color: rgba(197, 255, 48, 0.02);
+        }
+
+        /* --- ANIMAÇÕES DE REVELAÇÃO --- */
+        .cinematic-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            filter: blur(8px);
+            transition: opacity 1.2s var(--bezier-cinematic), transform 1.2s var(--bezier-cinematic), filter 1s var(--bezier-cinematic);
+            will-change: transform, opacity, filter;
+        }
+
+        .cinematic-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .delay-xs { transition-delay: 0.1s; }
+        .delay-sm { transition-delay: 0.2s; }
+        .delay-md { transition-delay: 0.3s; }
+
+        /* --- LAYOUT DE SEÇÕES --- */
+        section {
+            padding: 150px 8%;
+            position: relative;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        /* --- HERO: DESIGN TÉCNICO COM VETORES BIOMECÂNICOS --- */
+        .hero-canvas {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .hero-text {
+            max-width: 680px;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            margin-top: 30px;
+            margin-bottom: 45px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Dashboard de Vetores Biomecânicos no Hero (CSS/SVG) */
+        .hero-vector-card {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 35px;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .vector-header {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-brand);
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 15px;
+        }
+
+        .vector-viewport {
+            flex-grow: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Boneco Biomecânico de Esqueleto SVG */
+        .biomech-skeleton-svg {
+            height: 280px;
+            opacity: 0.65;
+            overflow: visible;
+        }
+
+        .biomech-joint {
+            fill: #FFFFFF;
+            stroke: var(--color-brand);
+            stroke-width: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .biomech-joint:hover,
+        .biomech-joint.active {
+            fill: var(--color-brand);
+            r: 7;
+            filter: drop-shadow(0 0 8px var(--color-brand));
+        }
+
+        .biomech-bone {
+            stroke: var(--color-text-muted);
+            stroke-width: 2.5px;
+            stroke-linecap: round;
+        }
+
+        /* Vetores de Força Animados */
+        .biomech-vector {
+            stroke: var(--color-brand);
+            stroke-width: 1.5;
+            stroke-dasharray: 4;
+            animation: dashVector 2s linear infinite;
+        }
+
+        @keyframes dashVector {
+            to { stroke-dashoffset: -20; }
+        }
+
+        .vector-readout {
+            font-family: var(--font-mono);
+            border-top: 1px solid var(--color-border);
+            padding-top: 15px;
+            font-size: 0.72rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .vector-readout-label {
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .vector-readout-value {
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        /* --- STATS TÉCNICOS --- */
+        .stats-tape {
+            background-color: var(--color-bg-card);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            padding: 40px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1100px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 3.2rem;
+            color: var(--color-brand);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* --- MANIFESTO BIOMECÂNICO --- */
+        .manifesto-canvas {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .manifesto-canvas h2 {
+            max-width: 500px;
+        }
+
+        .manifesto-body p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+        }
+
+        .manifesto-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- SIMULADOR BIOMECÂNICO (WIDGET INTERATIVO) --- */
+        .simulator-canvas {
+            background-color: #0E1116;
+        }
+
+        .simulator-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+        }
+
+        .simulator-widget {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg-card);
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+
+        .sim-inputs {
+            padding: 60px;
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .sim-group-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-brand);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .sim-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sim-select-btn {
+            background: none;
+            border: 1px solid var(--color-border);
+            padding: 16px 20px;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--color-text-light);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .sim-select-btn:hover {
+            border-color: var(--color-brand);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .sim-select-btn.active {
+            border-color: var(--color-brand);
+            background-color: var(--color-brand);
+            color: var(--color-bg);
+        }
+
+        /* Slider de Dor */
+        .pain-slider-wrap {
+            position: relative;
+        }
+
+        .pain-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255,255,255,0.1);
+            height: 4px;
+            outline: none;
+            border-radius: 2px;
+        }
+
+        .pain-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-brand);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .pain-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+
+        .pain-slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--color-text-muted);
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Painel de Exibição */
+        .sim-display-panel {
+            padding: 60px;
+            background-color: #12151B;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .sim-output-title {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .sim-score-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .sim-score-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--color-brand);
+            line-height: 1;
+        }
+
+        .sim-score-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .sim-report-card {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: 30px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .sim-report-card h4 {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--color-brand);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .sim-report-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--color-text-light);
+        }
+
+        /* --- TRILHA DE REABILITAÇÃO --- */
+        .track-canvas {
+            background-color: var(--color-bg);
+        }
+
+        .track-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .track-step-card {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: 50px 40px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .track-step-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background-color: var(--color-border);
+            transition: background-color 0.4s ease;
+        }
+
+        .track-step-card:hover::before {
+            background-color: var(--color-brand);
+        }
+
+        .track-step-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--color-brand);
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .track-step-card h3 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        /* --- CALL TO ACTION --- */
+        .cta-canvas {
+            background-color: #0E1116;
+            text-align: center;
+        }
+
+        .cta-frame {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid var(--color-border);
+            padding: 90px 40px;
+            background-color: var(--color-bg-card);
+            position: relative;
+        }
+
+        .cta-frame::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid var(--color-border-glow);
+            pointer-events: none;
+        }
+
+        .cta-frame h2 {
+            font-size: 3.6rem;
+            margin-bottom: 25px;
+        }
+
+        .cta-frame p {
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+            max-width: 620px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1200px) {
+            h1 { font-size: 3.8rem; }
+            h2 { font-size: 2.8rem; }
+            .hero-canvas, .manifesto-canvas, .simulator-widget, .track-steps {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .hero-vector-card {
+                height: 480px;
+            }
+            .sim-inputs {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+                padding: 40px;
+            }
+            .sim-display-panel {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .luxury-cursor, .luxury-cursor-follower {
+                display: none !important;
+            }
+            body {
+                cursor: auto;
+            }
+
+            section {
+                padding: 80px 6%;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Micro-UX: Progresso de Rolagem -->
+    <div class="scroll-progress-bar" id="progressBar"></div>
+
+    <!-- Micro-UX: Cursor Técnico -->
+    <div class="luxury-cursor" id="customCursor"></div>
+    <div class="luxury-cursor-follower" id="customCursorFollower"></div>
+
+    <!-- Atmosfera Visual -->
+    <div class="ambient-glow-orb orb-1"></div>
+    <div class="ambient-glow-orb orb-2"></div>
+
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header>
+        <a href="#inicio" class="brand-logo">KINETIX<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#manifesto">Manifesto</a></li>
+            <li><a href="#simulador">Diagnóstico</a></li>
+            <li><a href="#trilha">Tratamento</a></li>
+            <li><a href="#agendamento">Agendar</a></li>
+        </ul>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-canvas" id="inicio">
+        <div class="hero-text cinematic-reveal">
+            <span class="label-track">Ortopedia & Medicina Esportiva</span>
+            <h1>Performance sem dor. <em>Movimento infinito</em>.</h1>
+            <p>Mapeamento biomecânico avançado e ortopedia regenerativa de alta performance. Devolva a potência ao seu gesto esportivo e preserve a integridade articular.</p>
+            <div class="hero-actions">
+                <a href="#simulador" class="btn-tech-interactive">
+                    <span>Iniciar Avaliação Física</span>
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.25 2.75L13 7.5L8.25 12.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.25 7.5H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Dashboard Biomecânico de Esqueleto SVG -->
+        <div class="hero-vector-card cinematic-reveal delay-sm">
+            <div class="vector-header">
+                <span>[BIOMECH MODEL // ACTIVE]</span>
+                <span>SYSTEM: STABLE</span>
+            </div>
+            
+            <div class="vector-viewport">
+                <svg class="biomech-skeleton-svg" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ossos -->
+                    <line class="biomech-bone" x1="100" y1="60" x2="100" y2="140" /> <!-- Espinha -->
+                    <line class="biomech-bone" x1="60" y1="80" x2="140" y2="80" /> <!-- Ombros -->
+                    <line class="biomech-bone" x1="75" y1="140" x2="125" y2="140" /> <!-- Pélvis -->
+                    
+                    <!-- Braço Esquerdo -->
+                    <line class="biomech-bone" x1="60" y1="80" x2="45" y2="120" />
+                    <line class="biomech-bone" x1="45" y1="120" x2="30" y2="160" />
+                    <!-- Braço Direito -->
+                    <line class="biomech-bone" x1="140" y1="80" x2="155" y2="120" />
+                    <line class="biomech-bone" x1="155" y1="120" x2="170" y2="160" />
+                    
+                    <!-- Perna Esquerda -->
+                    <line class="biomech-bone" x1="75" y1="140" x2="65" y2="200" />
+                    <line class="biomech-bone" x1="65" y1="200" x2="60" y2="260" />
+                    <!-- Perna Direita -->
+                    <line class="biomech-bone" x1="125" y1="140" x2="135" y2="200" />
+                    <line class="biomech-bone" x1="135" y1="200" x2="140" y2="260" />
+                    
+                    <!-- Vetores de Força da Carga do Joelho -->
+                    <path class="biomech-vector" d="M135,200 L160,230" />
+                    <path class="biomech-vector" d="M65,200 L40,230" />
+
+                    <!-- Articulações (Glow Nodes) -->
+                    <circle class="biomech-joint" id="jointShoulder" cx="140" cy="80" r="5" data-joint="Ombro" />
+                    <circle class="biomech-joint" id="jointHip" cx="125" cy="140" r="5" data-joint="Quadril" />
+                    <circle class="biomech-joint active" id="jointKnee" cx="135" cy="200" r="5" data-joint="Joelho" />
+                    <circle class="biomech-joint" id="jointAnkle" cx="140" cy="260" r="5" data-joint="Tornozelo" />
+                    
+                    <!-- Cabeça -->
+                    <circle cx="100" cy="40" r="16" stroke="var(--color-text-muted)" stroke-width="2.5" />
+                </svg>
+            </div>
+            
+            <div class="vector-readout">
+                <div>
+                    <div class="vector-readout-label">Articulação Ativa</div>
+                    <div class="vector-readout-value" id="vectorJoint">Joelho Direito</div>
+                </div>
+                <div>
+                    <div class="vector-readout-label">Vetor de Carga (Medido)</div>
+                    <div class="vector-readout-value" id="vectorLoad">842 N // Ótimo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAPE TÉCNICO DE STATS -->
+    <div class="stats-tape">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">92%</div>
+                <div class="stat-label">Retorno Rápido ao Esporte</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">-78%</div>
+                <div class="stat-label">Índice de Dor Crônica</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">15k+</div>
+                <div class="stat-label">Avaliações Biomecânicas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MANIFESTO SECTION -->
+    <section class="manifesto-canvas" id="manifesto">
+        <h2 class="cinematic-reveal">Restaurando a Inteligência do Movimento.</h2>
+        <div class="manifesto-body">
+            <p class="cinematic-reveal delay-xs">A dor musculoesquelética crônica é o principal limitador do potencial humano. Medicamentos paliativos apenas mascaram falhas biomecânicas fundamentais e compensações posturais prejudiciais.</p>
+            <p class="cinematic-reveal delay-sm">Nossa abordagem integra análise cinemática de alta resolução com procedimentos regenerativos de ponta — como ondas de choque extracorpóreas e viscossuplementação articular. Nós tratamos a falha na engrenagem, não apenas o alarme da dor.</p>
+        </div>
+    </section>
+
+    <!-- BIOMECHANICAL SIMULATOR WIDGET (INTERATIVO) -->
+    <section class="simulator-canvas" id="simulador">
+        <div class="simulator-header cinematic-reveal">
+            <span class="label-track">Ferramenta Clínica Diagnóstica</span>
+            <h2>Simulador de Carga Articular</h2>
+            <p>Selecione a articulação afetada, o nível de dor e o perfil de atividade para obter uma estimativa de complexidade biológica e protocolo de recuperação sugerido.</p>
+        </div>
+
+        <div class="simulator-widget cinematic-reveal delay-xs">
+            <!-- Entradas -->
+            <div class="sim-inputs">
+                <div>
+                    <span class="sim-group-label">01 / Articulação Sintomática</span>
+                    <div class="sim-btn-group" id="simJoints">
+                        <button class="sim-select-btn active" data-joint="joelho">Joelho / Tornozelo</button>
+                        <button class="sim-select-btn" data-joint="coluna">Coluna Vertebral / Quadril</button>
+                        <button class="sim-select-btn" data-joint="ombro">Ombro / Cotovelo</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="sim-group-label">02 / Nível de Dor (Escala EVA)</span>
+                    <div class="pain-slider-wrap">
+                        <input type="range" min="1" max="10" value="5" class="pain-slider" id="painSlider">
+                        <div class="pain-slider-labels">
+                            <span>Leve (1-3)</span>
+                            <span>Moderada (4-7)</span>
+                            <span>Incapacitante (8-10)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="sim-group-label">03 / Intensidade de Atividade Física</span>
+                    <div class="sim-btn-group" id="simActivity">
+                        <button class="sim-select-btn" data-activity="low">Atividade Leve / Recreativa</button>
+                        <button class="sim-select-btn active" data-activity="medium">Praticante de Esporte Frequente</button>
+                        <button class="sim-select-btn" data-activity="high">Atleta de Alto Rendimento / Elite</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saída/Display -->
+            <div class="sim-display-panel">
+                <span class="sim-output-title">Resultado da Carga Biomecânica</span>
+                
+                <div class="sim-score-box">
+                    <span class="sim-score-number" id="simScoreText">74</span>
+                    <span class="sim-score-label">ÍNDICE DE GRAVIDADE ESTIMADO</span>
+                </div>
+
+                <div class="sim-report-card">
+                    <h4 id="simPhaseText">Fase 1 & 2: Alinhamento Biomecânico</h4>
+                    <p id="simReportText">Indicação de viscossuplementação com ácido hialurônico para lubrificação articular, associado a ondas de choque focais para estímulo biológico de reparação tendínea.</p>
+                </div>
+
+                <a href="https://wa.me/seu-numero" class="btn-tech-interactive" id="simCtaBtn" target="_blank">
+                    <span>Solicitar Agenda Médica</span>
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.25 2.75L13 7.5L8.25 12.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.25 7.5H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRILHA DE TRATAMENTO -->
+    <section class="track-canvas" id="trilha">
+        <span class="label-track cinematic-reveal">A Metodologia Kinetix</span>
+        <h2 class="cinematic-reveal delay-xs">Etapas da Recuperação Esportiva</h2>
+        
+        <div class="track-steps">
+            <div class="track-step-card cinematic-reveal">
+                <span class="track-step-num">Fase 01</span>
+                <h3>Mapeamento & Alívio</h3>
+                <p>Uso de ultrassom diagnóstico dinâmico em consultório e controle inicial da dor através de bloqueios anestésicos locais e fotobiomodulação celular.</p>
+            </div>
+            <div class="track-step-card cinematic-reveal delay-xs">
+                <span class="track-step-num">Fase 02</span>
+                <h3>Terapia Regenerativa</h3>
+                <p>Aplicação de ondas de choque extracorpóreas e infiltrações biológicas (ácido hialurônico) para restaurar a integridade articular e acelerar a cicatrização de tendões.</p>
+            </div>
+            <div class="track-step-card cinematic-reveal delay-sm">
+                <span class="track-step-num">Fase 03</span>
+                <h3>Retorno ao Gesto</h3>
+                <p>Reeducação biomecânica tridimensional através de protocolos de fortalecimento excêntrico e monitoramento de carga para garantir o retorno seguro ao esporte.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-canvas" id="agendamento">
+        <div class="cta-frame cinematic-reveal">
+            <h2>Movimente-se Sem Restrições</h2>
+            <p>Atendimentos médicos ortopédicos e avaliações biomecânicas estruturadas com agendamento prioritário para atletas amadores e profissionais.</p>
+            <a href="https://wa.me/seu-numero" class="btn-tech-interactive" id="generalCtaBtn">
+                <span>Verificar Horários de Consulta</span>
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.25 2.75L13 7.5L8.25 12.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.25 7.5H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Kinetix Ortopedia de Performance. Rigor científico e compromisso ético.</p>
+            <p style="letter-spacing: 2px; color: var(--color-brand); font-size: 0.75rem;">PRIVATE ORTHOPEDIC MEDICINE</p>
+        </div>
+    </footer>
+
+    <!-- LOGICA E INTERATIVIDADE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. PROGRESS BAR
+            const progressBar = document.getElementById('progressBar');
+            window.addEventListener('scroll', () => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalScroll > 0) {
+                    const scrollProgress = window.scrollY / totalScroll;
+                    progressBar.style.width = `${scrollProgress * 100}%`;
+                }
+            });
+
+            // 2. CURSOR DE LUXO COM LERP
+            const cursorDot = document.getElementById('customCursor');
+            const cursorFollower = document.getElementById('customCursorFollower');
+            let mouseX = 0, mouseY = 0;
+            let followerX = 0, followerY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
+            });
+
+            function animateCursor() {
+                const lerp = 0.12;
+                followerX += (mouseX - followerX) * lerp;
+                followerY += (mouseY - followerY) * lerp;
+                cursorFollower.style.left = `${followerX}px`;
+                cursorFollower.style.top = `${followerY}px`;
+                requestAnimationFrame(animateCursor);
+            }
+            requestAnimationFrame(animateCursor);
+
+            // Interação Hover
+            const hoverables = document.querySelectorAll('a, button, input[type="range"]');
+            hoverables.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+
+            // 3. INTERATIVIDADE DO MODELO BIOMECÂNICO HERO
+            const joints = document.querySelectorAll('.biomech-joint');
+            const vectorJoint = document.getElementById('vectorJoint');
+            const vectorLoad = document.getElementById('vectorLoad');
+
+            const jointData = {
+                Ombro: { name: 'Ombro Direito', load: '320 N // Estabilizado' },
+                Quadril: { name: 'Quadril Direito', load: '1410 N // Compensação' },
+                Joelho: { name: 'Joelho Direito (Ativo)', load: '842 N // Carga Crítica' },
+                Tornozelo: { name: 'Tornozelo Direito', load: '650 N // Alinhado' }
+            };
+
+            joints.forEach(node => {
+                node.addEventListener('click', () => {
+                    joints.forEach(j => j.classList.remove('active'));
+                    node.classList.add('active');
+                    
+                    const jointKey = node.getAttribute('data-joint');
+                    const info = jointData[jointKey];
+                    
+                    // Atualização segura via textContent
+                    vectorJoint.textContent = info.name;
+                    vectorLoad.textContent = info.load;
+                });
+            });
+
+            // 4. REVELAÇÃO CINEMÁTICA
+            const revealElements = document.querySelectorAll('.cinematic-reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.05,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 5. SIMULADOR BIOMECÂNICO (LOGICA INTERATIVA SEGURA CONTRA XSS)
+            const jointSelectButtons = document.querySelectorAll('#simJoints [data-joint]');
+            const activitySelectButtons = document.querySelectorAll('#simActivity [data-activity]');
+            const painSlider = document.getElementById('painSlider');
+            const scoreText = document.getElementById('simScoreText');
+            const phaseText = document.getElementById('simPhaseText');
+            const reportText = document.getElementById('simReportText');
+            const simCtaBtn = document.getElementById('simCtaBtn');
+
+            let currentSimJoint = 'joelho';
+            let currentSimActivity = 'medium';
+            let currentPainLevel = 5;
+
+            const simulationData = {
+                joelho: {
+                    name: 'Joelho/Tornozelo',
+                    multiplier: 1.1,
+                    text: 'Indicado protocolo de viscossuplementação com ácido hialurônico para controle inflamatório local, associado a terapia por ondas de choque focais no tendão patelar e fortalecimento excêntrico com biofeedback.',
+                    phase: 'Fase 1: Analgesia & Reparo Tecidual'
+                },
+                coluna: {
+                    name: 'Coluna Vertebral/Quadril',
+                    multiplier: 1.25,
+                    text: 'Recomendamos terapia por ondas de choque extracorpóreas descompressivas nas fáscias profundas, associada a agulhamento seco para inibição de pontos gatilho miofaciais e reeducação neuromuscular corretiva.',
+                    phase: 'Fase 1: Estabilização de Core & Analgesia'
+                },
+                ombro: {
+                    name: 'Ombro/Cotovelo',
+                    multiplier: 1.0,
+                    text: 'Indicação de infiltração subacromial de anti-inflamatórios ou ácido hialurônico de baixo peso molecular, aliada a ondas de choque radiais e protocolo de fortalecimento isolado de manguito rotador.',
+                    phase: 'Fase 2: Fortalecimento Dinâmico de Manguito'
+                }
+            };
+
+            const activityModifiers = {
+                low: 0.8,
+                medium: 1.0,
+                high: 1.3
+            };
+
+            function calculateSportsScore() {
+                const baseJoint = simulationData[currentSimJoint];
+                const actMod = activityModifiers[currentSimActivity];
+                const painVal = parseInt(currentPainLevel, 10);
+
+                // Cálculo simples
+                const rawScore = (painVal * 8) * baseJoint.multiplier * actMod;
+                const finalScore = Math.min(Math.max(Math.round(rawScore), 15), 98);
+
+                // Animação de contagem segura usando textContent
+                let startVal = parseInt(scoreText.textContent, 10) || 0;
+                const duration = 600;
+                const startTime = performance.now();
+
+                function updateCount(timestamp) {
+                    const elapsed = timestamp - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeProgress = progress * (2 - progress);
+                    const currentVal = Math.round(startVal + (finalScore - startVal) * easeProgress);
+                    
+                    scoreText.textContent = String(currentVal);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCount);
+                    }
+                }
+                requestAnimationFrame(updateCount);
+
+                // Injeção segura de dados via textContent
+                phaseText.textContent = baseJoint.phase;
+                reportText.textContent = baseJoint.text;
+
+                // Constrói e atualiza o link dinâmico de contato do WhatsApp com mensagem de forma segura
+                const actLabel = currentSimActivity === 'low' ? 'Sedentário/Leve' : currentSimActivity === 'medium' ? 'Praticante regular' : 'Atleta de elite';
+                const messageText = `Olá! Realizei o simulador biomecânico Kinetix. Diagnóstico estimado de gravidade: ${finalScore}/100. Queixa: ${baseJoint.name} (Dor nível ${painVal}/10, Perfil: ${actLabel}). Gostaria de agendar uma consulta médica.`;
+                const encodedMsg = encodeURIComponent(messageText);
+                simCtaBtn.setAttribute('href', `https://wa.me/5511999999999?text=${encodedMsg}`);
+            }
+
+            jointSelectButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    jointSelectButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSimJoint = btn.getAttribute('data-joint');
+                    calculateSportsScore();
+                });
+            });
+
+            activitySelectButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activitySelectButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSimActivity = btn.getAttribute('data-activity');
+                    calculateSportsScore();
+                });
+            });
+
+            painSlider.addEventListener('input', (e) => {
+                currentPainLevel = e.target.value;
+                calculateSportsScore();
+            });
+
+            // Inicializa
+            calculateSportsScore();
+        });
+    </script>
+</body>
+</html>
